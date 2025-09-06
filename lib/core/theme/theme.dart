@@ -18,12 +18,33 @@ class AppTheme {
   //
 
   static final _elevatedButtonTheme = ElevatedButtonThemeData(
-    style: ElevatedButton.styleFrom(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
-      backgroundColor: const Color.fromRGBO(187, 63, 221, 1),
-      foregroundColor: Colors.white,
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
-      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+    style: ButtonStyle(
+      backgroundColor: MaterialStateProperty.resolveWith<Color>((
+        Set<MaterialState> states,
+      ) {
+        if (states.contains(MaterialState.disabled)) {
+          return Colors.grey.shade300; // Or any disabled color
+        }
+        return AppPallete.gradient2; // Your normal color
+      }),
+      foregroundColor: MaterialStateProperty.resolveWith<Color>((
+        Set<MaterialState> states,
+      ) {
+        if (states.contains(MaterialState.disabled)) {
+          return Colors.grey.shade400; // Disabled text color
+        }
+        return Colors.white; // Enabled text color
+      }),
+      textStyle: MaterialStateProperty.all(
+        const TextStyle(fontSize: 17, fontStyle: FontStyle.normal),
+      ),
+      shape: MaterialStateProperty.all(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+      elevation: MaterialStateProperty.all(1),
+      padding: MaterialStateProperty.all(
+        const EdgeInsets.symmetric(vertical: 16),
+      ),
     ),
   );
 
@@ -32,18 +53,18 @@ class AppTheme {
     side: BorderSide.none,
   );
 
-  static final darkThemeMode = ThemeData.dark().copyWith(
-    scaffoldBackgroundColor: AppPallete.backgroundColor,
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: const Color.fromRGBO(52, 51, 67, 1),
-      border: _border,
-      focusedBorder: _focusedBorder,
-      hintStyle: const TextStyle(color: Colors.grey),
-    ),
-    elevatedButtonTheme: _elevatedButtonTheme,
-    chipTheme: _chipTheme,
-  );
+  // static final darkThemeMode = ThemeData.dark().copyWith(
+  //   scaffoldBackgroundColor: AppPallete.backgroundColor,
+  //   inputDecorationTheme: InputDecorationTheme(
+  //     filled: true,
+  //     fillColor: const Color.fromRGBO(52, 51, 67, 1),
+  //     border: _border,
+  //     focusedBorder: _focusedBorder,
+  //     hintStyle: const TextStyle(color: Colors.grey),
+  //   ),
+  //   elevatedButtonTheme: _elevatedButtonTheme,
+  //   chipTheme: _chipTheme,
+  // );
 
   ////
   static final lightThemeMode = ThemeData(
@@ -56,5 +77,6 @@ class AppTheme {
       focusedBorder: _focusedBorder,
       hintStyle: const TextStyle(color: Colors.grey),
     ),
+    elevatedButtonTheme: _elevatedButtonTheme,
   );
 }
