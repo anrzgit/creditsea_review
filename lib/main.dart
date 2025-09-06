@@ -1,4 +1,6 @@
 import 'package:credit_sea/auth/view/screens/login_screen.dart';
+import 'package:credit_sea/auth/view/screens/opt_verificaion_screen.dart';
+import 'package:credit_sea/auth/view/screens/signup_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -18,7 +20,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const LoginScreen(),
+      home: const SignUpScreen(),
     );
   }
 }

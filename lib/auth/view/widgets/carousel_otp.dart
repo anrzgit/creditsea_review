@@ -12,9 +12,9 @@ class CarouselOtp extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset('./assets/images/brand_logo.png'),
+          Image.asset('./assets/images/brand_logo.png', width: width * 0.4),
           SizedBox(height: 20),
-          Image.asset('./assets/images/cs_otp.png'),
+          Image.asset('./assets/images/cs_otp.png', width: width * 0.35),
           SizedBox(height: 20),
           Text(
             '24x7 Customer Care',
