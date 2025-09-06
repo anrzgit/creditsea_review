@@ -37,7 +37,21 @@ class User {
     );
   }
 
-  String toJson() => json.encode(toMap());
+  String toJson() => jsonEncode(toMap());
 
-  factory User.fromJson(String source) => User.fromMap(json.decode(source));
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
+      id: json['_id'] ?? '',
+      phoneNumber: json['phoneNumber'] ?? '',
+      name: json['name'] ?? '',
+      email: json['email'] ?? '',
+      token: json['token'] ?? '',
+      password: json['password'] ?? '',
+    );
+  }
+
+  @override
+  String toString() {
+    return 'User(id: $id, phoneNumber: $phoneNumber, name: $name, email: $email, token: $token, password: $password)';
+  }
 }

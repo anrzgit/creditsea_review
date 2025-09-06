@@ -75,21 +75,35 @@ class AuthService {
         context: context,
         onSuccess: () async {
           final jsonBody = jsonDecode(res.body);
+          final token = jsonBody['data']?['token']; // Your JWT token
+          final userData = jsonBody['data']?['user']; // Extract user map
 
-          // Extract token correctly from nested data
-          final token = jsonBody['data']?['token'];
           if (token == null || token is! String) {
             throw Exception('Token missing or invalid in response');
           }
 
-          // Save token in shared preferences
+          // Create a User instance from userData map
+          User user = User.fromJson(userData);
+
+          // Set the token on user (since token is separate in response)
+          user = User(
+            id: user.id,
+            phoneNumber: user.phoneNumber,
+            name: user.name,
+            email: user.email,
+            password: user.password,
+            token: token,
+          );
+
           SharedPreferences prefs = await SharedPreferences.getInstance();
           await prefs.setString('x-auth-token', token);
+          await prefs.setString(
+            'user-data',
+            user.toJson(),
+          ); // This now includes token
 
-          // Update user state in provider
-          userProvider.setUser(res.body);
+          print(user.toString());
 
-          // Navigate to HomeScreen and clear history
           navigator.pushAndRemoveUntil(
             MaterialPageRoute(builder: (context) => const HomeScreen()),
             (route) => false,
@@ -113,7 +127,7 @@ class AuthService {
       }
 
       var tokenRes = await http.post(
-        Uri.parse('${Constants.uri}/tokenIsValid'),
+        Uri.parse('${Constants.uri}/user/:${userProvider.user.id}'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'x-auth-token': token!,
@@ -131,7 +145,11 @@ class AuthService {
           },
         );
 
-        userProvider.setUser(userRes.body);
+        // Assuming userRes.body has nested shape { data: { user: {...} } }
+        final responseMap = jsonDecode(userRes.body);
+        userProvider.setUser(jsonDecode(userRes.body)['data']['user']);
+
+        print('User Data: ${jsonDecode(userRes.body)['data']['user']}');
       }
     } catch (e) {
       showSnackBar(context, e.toString());

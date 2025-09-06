@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:credit_sea/models/user_model.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class UserProvider extends ChangeNotifier {
   User _user = User(
@@ -13,7 +16,7 @@ class UserProvider extends ChangeNotifier {
 
   User get user => _user;
 
-  void setUser(String user) {
+  void setUser(Map<String, dynamic> user) {
     _user = User.fromJson(user);
     notifyListeners();
   }
@@ -21,5 +24,17 @@ class UserProvider extends ChangeNotifier {
   void setUserFromModel(User user) {
     _user = user;
     notifyListeners();
+  }
+
+  Future<void> loadUserFromPrefs() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String? userJson = prefs.getString('user-data');
+    print('Loaded userJson: $userJson'); // Debug print
+    if (userJson != null) {
+      Map<String, dynamic> userMap = jsonDecode(userJson);
+      print('Decoded userMap: $userMap');
+      _user = User.fromJson(userMap);
+      notifyListeners();
+    }
   }
 }
