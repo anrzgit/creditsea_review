@@ -17,20 +17,20 @@ class CarouselOtp extends StatelessWidget {
           Image.asset('./assets/images/cs_otp.png', width: width * 0.35),
           SizedBox(height: 20),
           Text(
-            '24x7 Customer Care',
+            'Instant Loan Approval',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 4),
           Text(
-            'Dedicated customer support team',
+            'Users will receive approval within minutes',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 900),
-              fontSize: 16,
+              fontSize: 12,
             ),
             textAlign: TextAlign.center,
           ),

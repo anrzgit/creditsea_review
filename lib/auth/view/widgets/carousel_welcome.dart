@@ -17,20 +17,20 @@ class CarouselWelcome extends StatelessWidget {
           Image.asset('./assets/images/cs_welcome.png', width: width * 0.35),
           SizedBox(height: 20),
           Text(
-            '24x7 Customer Care',
+            'Flexible Loan Options',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 22,
+              fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 4),
           Text(
-            'Dedicated customer support team',
+            'Loan types to cater to different financial needs',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 900),
-              fontSize: 16,
+              fontSize: 12,
             ),
             textAlign: TextAlign.center,
           ),

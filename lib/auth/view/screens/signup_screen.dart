@@ -41,12 +41,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: AppPallete.deepBlueTheme,
-      body: Column(
-        children: [
-          CarouselScreen(),
-          const SizedBox(height: 24),
-          Expanded(
-            child: Container(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            CarouselScreen(),
+            const SizedBox(height: 24),
+            Container(
               padding: EdgeInsets.only(top: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(26),
@@ -70,164 +70,160 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     horizontal: 18,
                     vertical: 24,
                   ),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          "Welcome to Credit Sea!",
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        "Welcome to Credit Sea!",
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: 22),
+                      // Mobile number
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          "Mobile Number",
                           style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                        SizedBox(height: 22),
-                        // Mobile number
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            "Mobile Number",
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Container(
+                            width: 69,
+                            height: 54,
+                            padding: EdgeInsets.symmetric(horizontal: 6),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.grey.shade300),
+                              borderRadius: BorderRadius.circular(7),
+                              color: Colors.white,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.network(
+                                  'https://flagcdn.com/w20/in.png',
+                                  width: 24,
+                                  height: 16,
+                                ),
+                                SizedBox(width: 5),
+                                Text(
+                                  "+91",
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                        SizedBox(height: 6),
-                        Row(
-                          children: [
-                            Container(
-                              width: 69,
-                              height: 54,
-                              padding: EdgeInsets.symmetric(horizontal: 6),
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Colors.grey.shade300),
-                                borderRadius: BorderRadius.circular(7),
-                                color: Colors.white,
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: TextField(
+                              controller: mobileController,
+                              keyboardType: TextInputType.phone,
+                              decoration: InputDecoration(
+                                hintText: "Please enter your mobile no.",
+                                contentPadding: EdgeInsets.symmetric(
+                                  vertical: 18,
+                                  horizontal: 14,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(7),
+                                ),
+                                filled: true,
+                                fillColor: Colors.white,
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Checkbox(
+                            value: termsAccepted,
+                            onChanged: (value) {
+                              setState(() {
+                                termsAccepted = value ?? false;
+                              });
+                            },
+                          ),
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.black,
+                                ), // base style
                                 children: [
-                                  Image.network(
-                                    'https://flagcdn.com/w20/in.png',
-                                    width: 24,
-                                    height: 16,
+                                  TextSpan(
+                                    text: "By continuing, you agree to our ",
                                   ),
-                                  SizedBox(width: 5),
-                                  Text(
-                                    "+91",
+                                  TextSpan(
+                                    text: "privacy policies",
                                     style: TextStyle(
-                                      fontWeight: FontWeight.bold,
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                  ),
+                                  TextSpan(text: " and "),
+                                  TextSpan(
+                                    text: "Terms & Conditions.",
+                                    style: TextStyle(
+                                      decoration: TextDecoration.underline,
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                            SizedBox(width: 8),
-                            Expanded(
-                              child: TextField(
-                                controller: mobileController,
-                                keyboardType: TextInputType.phone,
-                                decoration: InputDecoration(
-                                  hintText: "Please enter your mobile no.",
-                                  contentPadding: EdgeInsets.symmetric(
-                                    vertical: 18,
-                                    horizontal: 14,
-                                  ),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(7),
-                                  ),
-                                  filled: true,
-                                  fillColor: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 12),
-                        Row(
-                          children: [
-                            Checkbox(
-                              value: termsAccepted,
-                              onChanged: (value) {
-                                setState(() {
-                                  termsAccepted = value ?? false;
-                                });
-                              },
-                            ),
-                            Expanded(
-                              child: RichText(
-                                text: TextSpan(
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.black,
-                                  ), // base style
-                                  children: [
-                                    TextSpan(
-                                      text: "By continuing, you agree to our ",
-                                    ),
-                                    TextSpan(
-                                      text: "privacy policies",
-                                      style: TextStyle(
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
-                                    TextSpan(text: " and "),
-                                    TextSpan(
-                                      text: "Terms & Conditions.",
-                                      style: TextStyle(
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 18),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppPallete.gradient2,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              elevation: 1,
-                            ),
-                            onPressed: submitSignUp,
-                            child: Text(
-                              "Request OTP",
-                              style: TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                            ),
                           ),
-                        ),
-                        SizedBox(height: height * 0.1),
-                        TextButton(
-                          onPressed: () => navigateToLogIn(),
+                        ],
+                      ),
+                      SizedBox(height: 18),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppPallete.gradient2,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            elevation: 1,
+                          ),
+                          onPressed: submitSignUp,
                           child: Text(
-                            "Existing User? Sign in",
+                            "Request OTP",
                             style: TextStyle(
-                              color: AppPallete.deepBlueTheme,
-                              fontWeight: FontWeight.w500,
-                              fontSize: 16,
+                              fontSize: 19,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                      SizedBox(height: height * 0.1),
+                      TextButton(
+                        onPressed: () => navigateToLogIn(),
+                        child: Text(
+                          "Existing User? Sign in",
+                          style: TextStyle(
+                            color: AppPallete.deepBlueTheme,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

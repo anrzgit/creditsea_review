@@ -1,6 +1,10 @@
+import 'package:credit_sea/auth/view/screens/create_password_screen.dart';
 import 'package:credit_sea/auth/view/widgets/carousel.dart';
+import 'package:credit_sea/core/functions/navigate.dart';
+import 'package:credit_sea/core/widgets/show_dialog.dart';
 import 'package:credit_sea/core/theme/app_pallete.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 
 class OptVerificaionScreen extends StatefulWidget {
   const OptVerificaionScreen({super.key});
@@ -13,6 +17,7 @@ class _OptVerificaionScreenState extends State<OptVerificaionScreen> {
   final TextEditingController otpController = TextEditingController();
   final String phoneNumber = "9876543210"; // Example phone number
   final String timeOut = "00:30"; // Example OTP for verification
+  final String otp = "1111"; // Example OTP for verification
 
   @override
   void dispose() {
@@ -24,17 +29,25 @@ class _OptVerificaionScreenState extends State<OptVerificaionScreen> {
     Navigator.of(context).pop();
   }
 
+  void verifyOtp() {
+    if (otpController.text == otp) {
+      navigateToPageWithoutAnimation(context, CreatePasswordScreen());
+    } else {
+      showDialogBox(context, "Invalid OTP. Please try again.", title: "Error");
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: AppPallete.deepBlueTheme,
-      body: Column(
-        children: [
-          CarouselScreen(),
-          const SizedBox(height: 24),
-          Expanded(
-            child: Container(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            CarouselScreen(),
+            const SizedBox(height: 24),
+            Container(
               padding: EdgeInsets.only(top: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(26),
@@ -58,101 +71,93 @@ class _OptVerificaionScreenState extends State<OptVerificaionScreen> {
                     horizontal: 18,
                     vertical: 24,
                   ),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            IconButton(
-                              onPressed: goBack,
-                              icon: Icon(Icons.arrow_back),
-                            ),
-                            Text(
-                              "Enter OTP",
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 22),
-                        // Mobile number
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            "Verify OTP, Sent on +91 $phoneNumber ",
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          IconButton(
+                            onPressed: goBack,
+                            icon: Icon(Icons.arrow_back),
+                          ),
+                          Text(
+                            "Enter OTP",
                             style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                        ),
-                        SizedBox(height: 6),
-                        TextField(
-                          keyboardType: TextInputType.number,
-                          maxLength: 6,
-                          decoration: InputDecoration(
-                            counterText: "",
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: AppPallete.deepBlueTheme,
-                                width: 2,
-                              ),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            hintText: "Enter 6-digit OTP",
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 14,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 12),
-                        Text(
-                          timeOut,
+                        ],
+                      ),
+                      SizedBox(height: 22),
+                      // Mobile number
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          "Verify OTP, Sent on +91 $phoneNumber ",
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 15,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                        SizedBox(height: 18),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppPallete.gradient2,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              elevation: 1,
+                      ),
+                      SizedBox(height: 6),
+                      OtpTextField(
+                        numberOfFields: 4,
+                        borderColor: Color(0xFF512DA8),
+                        //set to true to show as box or false to show as dash
+                        showFieldAsBox: true,
+                        //runs when a code is typed in
+                        onCodeChanged: (String code) {
+                          //handle validation or checks here
+                        },
+                        //runs when every textfield is filled
+                        onSubmit: (String verificationCode) {
+                          otpController.text = verificationCode;
+                        },
+                      ),
+                      SizedBox(height: 12),
+                      Text(
+                        timeOut,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      SizedBox(height: height * 0.08),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppPallete.gradient2,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
                             ),
-                            onPressed: () {},
-                            child: Text(
-                              "Verify",
-                              style: TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
+                            elevation: 1,
+                          ),
+                          onPressed: () {
+                            verifyOtp();
+                          },
+                          child: Text(
+                            "Verify",
+                            style: TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
                             ),
                           ),
                         ),
-                        SizedBox(height: height * 0.1),
-                      ],
-                    ),
+                      ),
+                      SizedBox(height: height * 0.1),
+                    ],
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
