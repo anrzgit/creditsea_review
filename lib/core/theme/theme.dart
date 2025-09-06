@@ -48,15 +48,13 @@ class AppTheme {
   ////
   static final lightThemeMode = ThemeData(
     useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color.fromRGBO(187, 63, 221, 1),
-      primary: const Color.fromRGBO(187, 63, 221, 1),
-      secondary: const Color.fromRGBO(251, 109, 169, 1),
-      tertiary: const Color.fromRGBO(255, 159, 124, 1),
-      // ignore: deprecated_member_use
-      background: const Color.fromRGBO(24, 24, 32, 1),
-      surface: const Color.fromRGBO(52, 51, 67, 1),
-      error: Colors.redAccent,
+    scaffoldBackgroundColor: Colors.white,
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: const Color.fromRGBO(242, 242, 247, 1),
+      border: _border,
+      focusedBorder: _focusedBorder,
+      hintStyle: const TextStyle(color: Colors.grey),
     ),
   );
 }

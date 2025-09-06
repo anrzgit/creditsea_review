@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:credit_sea/auth/view/screens/signup_screen.dart';
 import 'package:credit_sea/home/home_screen.dart';
 import 'package:credit_sea/models/user_model.dart';
-import 'package:credit_sea/providers/user_provider.dart';
+import 'package:credit_sea/auth/providers/user_provider.dart';
 import 'package:credit_sea/utils/constants.dart';
 import 'package:credit_sea/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -160,6 +160,7 @@ class AuthService {
     final navigator = Navigator.of(context);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('x-auth-token', '');
+    prefs.setString('user-data', '');
     navigator.pushAndRemoveUntil(
       MaterialPageRoute(builder: (context) => const SignUpScreen()),
       (route) => false,
