@@ -20,7 +20,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void submitSignUp() {
     print("Mobile Number: ${mobileController.text}");
     if (termsAccepted) {
-      navigateToPageWithoutAnimation(context, const OptVerificaionScreen());
+      navigateToPageWithoutAnimation(
+        context,
+        OptVerificaionScreen(phoneNumber: mobileController.text),
+      );
     } else {
       showSnackBar(context, "Please accept the terms and conditions");
     }

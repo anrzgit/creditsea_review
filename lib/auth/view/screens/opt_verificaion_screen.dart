@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 
 class OptVerificaionScreen extends StatefulWidget {
-  const OptVerificaionScreen({super.key});
+  final String phoneNumber;
+  const OptVerificaionScreen({super.key, required this.phoneNumber});
 
   @override
   State<OptVerificaionScreen> createState() => _OptVerificaionScreenState();
@@ -15,9 +16,9 @@ class OptVerificaionScreen extends StatefulWidget {
 
 class _OptVerificaionScreenState extends State<OptVerificaionScreen> {
   final TextEditingController otpController = TextEditingController();
-  final String phoneNumber = "9876543210"; // Example phone number
+  late String phoneNumber = widget.phoneNumber; // Example phone number
   final String timeOut = "00:30"; // Example OTP for verification
-  final String otp = "1111"; // Example OTP for verification
+  final String otp = "0000"; // Example OTP for verification
 
   @override
   void dispose() {
@@ -31,7 +32,10 @@ class _OptVerificaionScreenState extends State<OptVerificaionScreen> {
 
   void verifyOtp() {
     if (otpController.text == otp) {
-      navigateToPageWithoutAnimation(context, CreatePasswordScreen());
+      navigateToPageWithoutAnimation(
+        context,
+        CreatePasswordScreen(phoneNumber: phoneNumber),
+      );
     } else {
       showDialogBox(context, "Invalid OTP. Please try again.", title: "Error");
     }

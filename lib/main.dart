@@ -1,12 +1,16 @@
-import 'package:credit_sea/auth/view/screens/create_password_screen.dart';
-import 'package:credit_sea/auth/view/screens/login_screen.dart';
-import 'package:credit_sea/auth/view/screens/opt_verificaion_screen.dart';
 import 'package:credit_sea/auth/view/screens/signup_screen.dart';
+import 'package:credit_sea/providers/user_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => UserProvider())],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {

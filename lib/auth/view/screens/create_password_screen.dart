@@ -1,10 +1,12 @@
 import 'package:credit_sea/auth/view/widgets/carousel.dart';
 import 'package:credit_sea/core/theme/app_pallete.dart';
 import 'package:credit_sea/core/widgets/show_dialog.dart';
+import 'package:credit_sea/services/auth_services.dart';
 import 'package:flutter/material.dart';
 
 class CreatePasswordScreen extends StatefulWidget {
-  const CreatePasswordScreen({super.key});
+  final String phoneNumber;
+  const CreatePasswordScreen({super.key, required this.phoneNumber});
 
   @override
   State<CreatePasswordScreen> createState() => _CreatePasswordScreenState();
@@ -14,9 +16,12 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController passwordControllertwo = TextEditingController();
 
+  final AuthService authService = AuthService();
+
   bool _obscurePassword = true;
 
-  void submit() {
+  void submit() async {
+    final String phoneNumber = widget.phoneNumber;
     String password = passwordController.text;
     String confirmPassword = passwordControllertwo.text;
 
@@ -25,9 +30,13 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
 
     if (password == confirmPassword) {
       if (password.length >= 8 && specialCharRegex.hasMatch(password)) {
-        // Passwords match, length and special char criteria met
         print("Password Created: $password");
-        // Proceed: navigate or show success message
+
+        authService.signUpUser(
+          context: context,
+          password: password,
+          phoneNumber: phoneNumber,
+        );
       } else if (password.length < 8) {
         showDialogBox(context, "Password must be at least 8 characters long");
       } else {
