@@ -61,6 +61,7 @@ class AuthService {
     try {
       var userProvider = Provider.of<UserProvider>(context, listen: false);
       final navigator = Navigator.of(context);
+
       http.Response res = await http.post(
         Uri.parse('${Constants.uri}/auth/sign-in/phone-number'),
         body: jsonEncode({'phoneNumber': phoneNumber, 'password': password}),
@@ -68,13 +69,27 @@ class AuthService {
           'Content-Type': 'application/json; charset=UTF-8',
         },
       );
+
       httpErrorHandle(
         response: res,
         context: context,
         onSuccess: () async {
+          final jsonBody = jsonDecode(res.body);
+
+          // Extract token correctly from nested data
+          final token = jsonBody['data']?['token'];
+          if (token == null || token is! String) {
+            throw Exception('Token missing or invalid in response');
+          }
+
+          // Save token in shared preferences
           SharedPreferences prefs = await SharedPreferences.getInstance();
+          await prefs.setString('x-auth-token', token);
+
+          // Update user state in provider
           userProvider.setUser(res.body);
-          await prefs.setString('x-auth-token', jsonDecode(res.body)['token']);
+
+          // Navigate to HomeScreen and clear history
           navigator.pushAndRemoveUntil(
             MaterialPageRoute(builder: (context) => const HomeScreen()),
             (route) => false,

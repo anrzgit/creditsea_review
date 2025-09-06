@@ -2,6 +2,7 @@ import 'package:credit_sea/auth/view/screens/signup_screen.dart';
 import 'package:credit_sea/auth/view/widgets/carousel.dart';
 import 'package:credit_sea/core/functions/navigate.dart';
 import 'package:credit_sea/core/theme/app_pallete.dart';
+import 'package:credit_sea/services/auth_services.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -16,9 +17,19 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController passwordController = TextEditingController();
   bool _obscurePassword = true;
 
+  final AuthService authService = AuthService();
+
   void submitLoginForm() {
-    print("Mobile Number: ${mobileController.text}");
-    print("Password: ${passwordController.text}");
+    String phoneNumber = mobileController.text;
+    String password = passwordController.text;
+
+    print("Phone Number: $phoneNumber, Password: $password");
+
+    authService.signInUser(
+      context: context,
+      phoneNumber: phoneNumber,
+      password: password,
+    );
   }
 
   void navigateToSignUp() {
