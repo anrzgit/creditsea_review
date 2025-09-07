@@ -1,3 +1,5 @@
+import 'package:credit_sea/core/functions/navigate.dart';
+import 'package:credit_sea/home/loan/apply_loan_screen.dart';
 import 'package:credit_sea/home/provider/counter_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -16,8 +18,7 @@ class _OfferScreenState extends State<OfferScreen> {
   }
 
   void _extendOffer() {
-    // Handle extend offer logic here
-    print("Extend offer clicked");
+    navigateToPageWithoutAnimation(context, ApplyLoanScreen());
   }
 
   @override
@@ -60,14 +61,15 @@ class _OfferScreenState extends State<OfferScreen> {
                     width: double.infinity,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors
-                            .pink, // make sure there's a bg color so shadow shows
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(16),
                           topRight: Radius.circular(16),
                         ),
                       ),
-                      child: Image.asset("assets/images/coin.png", height: 250),
+                      child: Image.asset(
+                        "assets/animations/coin.gif",
+                        height: 250,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),
