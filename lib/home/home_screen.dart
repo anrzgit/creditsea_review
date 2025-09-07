@@ -1,3 +1,4 @@
+import 'package:credit_sea/home/email_form_screen.dart';
 import 'package:credit_sea/home/personal_detail_form_Screen.dart';
 import 'package:credit_sea/home/widgets/stepper_header.dart';
 import 'package:credit_sea/services/auth_services.dart';
@@ -46,49 +47,22 @@ class _HomeScreenState extends State<HomeScreen> {
                 width: double.infinity,
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Colors
+                      .white, // make sure there's a bg color so shadow shows
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(16),
                     topRight: Radius.circular(16),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withOpacity(0.2),
-                      spreadRadius: 2,
-                      blurRadius: 5,
-                      offset: Offset(
-                        0,
-                        -6,
-                      ), // Negative y offset to move shadow upwards
+                      color: Colors.grey.withOpacity(0.3),
+                      spreadRadius: 0,
+                      blurRadius: 8,
+                      offset: Offset(0, -4), // Upward shadow
                     ),
                   ],
                 ),
-
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                          icon: Icon(Icons.arrow_back),
-                        ),
-                        Text(
-                          "Personal Details",
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: height * 0.75,
-                      child: PersonalDetailsForm(),
-                    ),
-                  ],
-                ),
+                child: EmailFormScreen(),
               ),
             ],
           ),

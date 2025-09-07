@@ -71,87 +71,111 @@ class _PersonalDetailsFormState extends State<PersonalDetailsForm> {
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
     return Column(
       children: [
         Row(
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "First Name*",
-                    style: TextStyle(fontWeight: FontWeight.w500),
-                  ),
-                  SizedBox(height: 6),
-                  TextField(
-                    controller: _firstNameController,
-                    decoration: InputDecoration(
-                      hintText: "Your first name",
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            IconButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              icon: Icon(Icons.arrow_back),
             ),
-            SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Last Name*",
-                    style: TextStyle(fontWeight: FontWeight.w500),
-                  ),
-                  SizedBox(height: 6),
-                  TextField(
-                    controller: _lastNameController,
-                    decoration: InputDecoration(
-                      hintText: "Your last name",
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+
+            Text(
+              "Personal Details",
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
           ],
         ),
-        SizedBox(height: 20),
-        _dropdownField("Gender*", hint: "Select your gender"),
-        SizedBox(height: 20),
-        _dateField("Date of Birth*"),
-        SizedBox(height: 20),
-        _dropdownField("Your Marital Status *", hint: "Select"),
-        SizedBox(height: 36),
-        Spacer(flex: 2),
+        SizedBox(height: 12),
         SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: submitForm,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Color(0xFF086AF8),
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+          height: height * 0.75,
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "First Name*",
+                          style: TextStyle(fontWeight: FontWeight.w500),
+                        ),
+                        SizedBox(height: 6),
+                        TextField(
+                          controller: _firstNameController,
+                          decoration: InputDecoration(
+                            hintText: "Your first name",
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 14,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Last Name*",
+                          style: TextStyle(fontWeight: FontWeight.w500),
+                        ),
+                        SizedBox(height: 6),
+                        TextField(
+                          controller: _lastNameController,
+                          decoration: InputDecoration(
+                            hintText: "Your last name",
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 14,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              padding: EdgeInsets.symmetric(vertical: 16),
-            ),
-            child: Text("Continue", style: TextStyle(fontSize: 17)),
+              SizedBox(height: 20),
+              _dropdownField("Gender*", hint: "Select your gender"),
+              SizedBox(height: 20),
+              _dateField("Date of Birth*"),
+              SizedBox(height: 20),
+              _dropdownField("Your Marital Status *", hint: "Select"),
+              SizedBox(height: 36),
+              Spacer(flex: 2),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: submitForm,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFF086AF8),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  child: Text("Continue", style: TextStyle(fontSize: 17)),
+                ),
+              ),
+              SizedBox(height: 70),
+            ],
           ),
         ),
-        Spacer(flex: 1),
       ],
     );
   }
@@ -222,7 +246,7 @@ class _PersonalDetailsFormState extends State<PersonalDetailsForm> {
             hintText: _selectedDate != null
                 ? DateFormat('dd - MM - yyyy').format(_selectedDate!)
                 : "DD - MM - YYYY",
-            suffixIcon: Icon(Icons.calendar_today, size: 20),
+            suffixIcon: Icon(Icons.calendar_month_outlined, size: 20),
             contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
           ),
