@@ -41,8 +41,6 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
-    print('User ID: ${user.id}');
-    print('User token: ${user.token}');
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',

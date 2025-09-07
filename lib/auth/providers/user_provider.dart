@@ -29,10 +29,9 @@ class UserProvider extends ChangeNotifier {
   Future<void> loadUserFromPrefs() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? userJson = prefs.getString('user-data');
-    print('Loaded userJson: $userJson'); // Debug print
     if (userJson != null) {
       Map<String, dynamic> userMap = jsonDecode(userJson);
-      print('Decoded userMap: $userMap');
+      // print('Decoded userMap: $userMap');
       _user = User.fromJson(userMap);
       notifyListeners();
     }
