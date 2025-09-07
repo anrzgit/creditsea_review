@@ -1,7 +1,7 @@
 import 'package:credit_sea/auth/view/screens/login_screen.dart';
 import 'package:credit_sea/auth/view/screens/signup_screen.dart';
 import 'package:credit_sea/core/theme/theme.dart';
-import 'package:credit_sea/home/registeration_home_screen.dart';
+import 'package:credit_sea/home/personal_deatil_screen.dart';
 import 'package:credit_sea/auth/providers/user_provider.dart';
 import 'package:credit_sea/home/provider/counter_provider.dart';
 import 'package:credit_sea/auth/services/auth_services.dart';
@@ -51,7 +51,9 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: AppTheme.lightThemeMode,
-      home: user.token.isEmpty ? const LoginScreen() : const HomeScreen(),
+      home: user.token.isEmpty
+          ? const LoginScreen()
+          : const PersonalDetailScreen(),
     );
   }
 }

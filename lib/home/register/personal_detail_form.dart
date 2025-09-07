@@ -1,4 +1,6 @@
+import 'package:credit_sea/core/functions/navigate.dart';
 import 'package:credit_sea/core/widgets/show_dialog.dart';
+import 'package:credit_sea/home/email_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -59,7 +61,7 @@ class _PersonalDetailsFormState extends State<PersonalDetailsForm> {
       showDialogBox(context, "Please fill in all required fields");
       return;
     }
-    showDialogBox(context, "Form submitted successfully");
+    navigateToPageWithoutAnimation(context, EmailScreen());
   }
 
   @override

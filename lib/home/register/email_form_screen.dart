@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:credit_sea/core/functions/navigate.dart';
 import 'package:credit_sea/core/widgets/show_dialog.dart';
+import 'package:credit_sea/home/pancard_card_screen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
@@ -40,14 +42,6 @@ class _EmailFormScreenState extends State<EmailFormScreen> {
   String get timerText =>
       "${(seconds ~/ 60).toString().padLeft(2, '0')}:${(seconds % 60).toString().padLeft(2, '0')}";
 
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _otpController.dispose();
-    timer.cancel();
-    super.dispose();
-  }
-
   void submitForm() {
     print("Email ID: ${_emailController.text}");
     if (_emailController.text.isEmpty || _otpController.text.isEmpty) {
@@ -59,6 +53,16 @@ class _EmailFormScreenState extends State<EmailFormScreen> {
       showDialogBox(context, "Invalid OTP. Please try again.");
       return;
     }
+
+    navigateToPageWithoutAnimation(context, PancardCardScreens());
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _otpController.dispose();
+    timer.cancel();
+    super.dispose();
   }
 
   @override

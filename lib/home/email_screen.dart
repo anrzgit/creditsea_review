@@ -1,28 +1,22 @@
-import 'package:credit_sea/home/offer/offer_screen.dart';
-import 'package:credit_sea/home/register/widgets/stepper_header.dart';
 import 'package:credit_sea/auth/services/auth_services.dart';
+import 'package:credit_sea/home/register/email_form_screen.dart';
+import 'package:credit_sea/home/register/widgets/stepper_header.dart';
 import 'package:flutter/material.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class EmailScreen extends StatefulWidget {
+  const EmailScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<EmailScreen> createState() => _EmailScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  void logout(BuildContext context) {
-    AuthService().signOut(context);
-  }
+class _EmailScreenState extends State<EmailScreen> {
+  //
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => logout(context),
-        child: Icon(Icons.logout),
-      ),
       body: Container(
         // decoration: BoxDecoration(
         //   gradient: LinearGradient(
@@ -57,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ],
                   ),
-                  child: OfferScreen(),
+                  child: EmailFormScreen(),
                 ),
               ],
             ),

@@ -1,4 +1,7 @@
+import 'package:credit_sea/core/functions/navigate.dart';
 import 'package:credit_sea/core/widgets/show_dialog.dart';
+import 'package:credit_sea/home/offer/offer_screen.dart';
+import 'package:credit_sea/home/offer/widget/offer_form.dart';
 import 'package:flutter/material.dart';
 
 class PanCardFormScreen extends StatefulWidget {
@@ -24,7 +27,7 @@ class _PanCardFormScreenState extends State<PanCardFormScreen> {
       showDialogBox(context, "Invalid PAN Card Number. Please try again.");
       return;
     }
-    showDialogBox(context, "PAN Card Number verified successfully!");
+    navigateToPageWithoutAnimation(context, OfferScreen());
   }
 
   @override

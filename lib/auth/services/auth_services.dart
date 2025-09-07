@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:credit_sea/auth/view/screens/signup_screen.dart';
-import 'package:credit_sea/home/registeration_home_screen.dart';
+import 'package:credit_sea/home/personal_deatil_screen.dart';
 import 'package:credit_sea/models/user_model.dart';
 import 'package:credit_sea/auth/providers/user_provider.dart';
 import 'package:credit_sea/utils/constants.dart';
@@ -115,7 +115,9 @@ class AuthService {
           await prefs.setString('user-data', user.toJson());
 
           navigator.pushAndRemoveUntil(
-            MaterialPageRoute(builder: (context) => const HomeScreen()),
+            MaterialPageRoute(
+              builder: (context) => const PersonalDetailScreen(),
+            ),
             (route) => false,
           );
         },
