@@ -4,7 +4,7 @@ import 'package:credit_sea/core/theme/theme.dart';
 import 'package:credit_sea/home/home_screen.dart';
 import 'package:credit_sea/auth/providers/user_provider.dart';
 import 'package:credit_sea/home/provider/counter_provider.dart';
-import 'package:credit_sea/services/auth_services.dart';
+import 'package:credit_sea/auth/services/auth_services.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

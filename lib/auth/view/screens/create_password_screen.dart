@@ -1,7 +1,7 @@
 import 'package:credit_sea/auth/view/widgets/carousel.dart';
 import 'package:credit_sea/core/theme/app_pallete.dart';
 import 'package:credit_sea/core/widgets/show_dialog.dart';
-import 'package:credit_sea/services/auth_services.dart';
+import 'package:credit_sea/auth/services/auth_services.dart';
 import 'package:flutter/material.dart';
 
 class CreatePasswordScreen extends StatefulWidget {

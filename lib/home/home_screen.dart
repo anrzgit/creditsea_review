@@ -1,8 +1,6 @@
-import 'package:credit_sea/home/email_form_screen.dart';
-import 'package:credit_sea/home/pan_card_form_screen.dart';
-import 'package:credit_sea/home/personal_detail_form_Screen.dart';
-import 'package:credit_sea/home/widgets/stepper_header.dart';
-import 'package:credit_sea/services/auth_services.dart';
+import 'package:credit_sea/home/register/pan_card_form_screen.dart';
+import 'package:credit_sea/home/register/widgets/stepper_header.dart';
+import 'package:credit_sea/auth/services/auth_services.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {

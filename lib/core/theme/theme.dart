@@ -19,30 +19,30 @@ class AppTheme {
 
   static final _elevatedButtonTheme = ElevatedButtonThemeData(
     style: ButtonStyle(
-      backgroundColor: MaterialStateProperty.resolveWith<Color>((
-        Set<MaterialState> states,
+      backgroundColor: WidgetStateProperty.resolveWith<Color>((
+        Set<WidgetState> states,
       ) {
-        if (states.contains(MaterialState.disabled)) {
-          return Colors.grey.shade300; // Or any disabled color
+        if (states.contains(WidgetState.disabled)) {
+          return Colors.grey.shade300; // Disabled color
         }
-        return AppPallete.gradient2; // Your normal color
+        return AppPallete.gradient2; // Normal color
       }),
-      foregroundColor: MaterialStateProperty.resolveWith<Color>((
-        Set<MaterialState> states,
+      foregroundColor: WidgetStateProperty.resolveWith<Color>((
+        Set<WidgetState> states,
       ) {
-        if (states.contains(MaterialState.disabled)) {
+        if (states.contains(WidgetState.disabled)) {
           return Colors.grey.shade400; // Disabled text color
         }
         return Colors.white; // Enabled text color
       }),
-      textStyle: MaterialStateProperty.all(
+      textStyle: WidgetStateProperty.all(
         const TextStyle(fontSize: 17, fontStyle: FontStyle.normal),
       ),
-      shape: MaterialStateProperty.all(
+      shape: WidgetStateProperty.all(
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
-      elevation: MaterialStateProperty.all(1),
-      padding: MaterialStateProperty.all(
+      elevation: WidgetStateProperty.all(1),
+      padding: WidgetStateProperty.all(
         const EdgeInsets.symmetric(vertical: 16),
       ),
     ),
