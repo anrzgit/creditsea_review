@@ -1,4 +1,4 @@
-import 'package:credit_sea/home/register/pan_card_form_screen.dart';
+import 'package:credit_sea/home/offer/offer_screen.dart';
 import 'package:credit_sea/home/register/widgets/stepper_header.dart';
 import 'package:credit_sea/auth/services/auth_services.dart';
 import 'package:flutter/material.dart';
@@ -61,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ],
                 ),
-                child: PanCardFormScreen(),
+                child: OfferScreen(),
               ),
             ],
           ),
