@@ -1,4 +1,6 @@
+import 'package:credit_sea/core/functions/navigate.dart';
 import 'package:credit_sea/core/widgets/show_dialog.dart';
+import 'package:credit_sea/home/aprooval/aprooval_screen.dart';
 import 'package:credit_sea/utils/utils.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +52,7 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
       showDialogBox(context, "Please select a purpose for the loan.");
       return;
     }
-    showDialogBox(context, "Loan application submitted successfully.");
+    navigateToPageWithoutAnimation(context, AproovalScreen());
   }
 
   void _cancelApplication() {
