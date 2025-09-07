@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:credit_sea/auth/view/screens/signup_screen.dart';
 import 'package:credit_sea/home/home_screen.dart';
@@ -62,30 +63,44 @@ class AuthService {
       var userProvider = Provider.of<UserProvider>(context, listen: false);
       final navigator = Navigator.of(context);
 
-      http.Response res = await http.post(
-        Uri.parse('${Constants.uri}/auth/sign-in/phone-number'),
-        body: jsonEncode({'phoneNumber': phoneNumber, 'password': password}),
-        headers: <String, String>{
-          'Content-Type': 'application/json; charset=UTF-8',
-        },
-      );
+      http.Response res;
+      try {
+        res = await http.post(
+          Uri.parse('${Constants.uri}/auth/sign-in/phone-number'),
+          body: jsonEncode({'phoneNumber': phoneNumber, 'password': password}),
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+        );
+      } on SocketException {
+        showSnackBar(context, "No Internet connection or server is offline");
+        return;
+      } catch (e) {
+        showSnackBar(context, "Failed to connect to server: $e");
+        return;
+      }
+
+      if (res.statusCode != 200) {
+        showSnackBar(
+          context,
+          "Login failed. Please check credentials or try again.",
+        );
+        return;
+      }
 
       httpErrorHandle(
         response: res,
         context: context,
         onSuccess: () async {
           final jsonBody = jsonDecode(res.body);
-          final token = jsonBody['data']?['token']; // Your JWT token
-          final userData = jsonBody['data']?['user']; // Extract user map
+          final token = jsonBody['data']?['token'];
+          final userData = jsonBody['data']?['user'];
 
           if (token == null || token is! String) {
             throw Exception('Token missing or invalid in response');
           }
 
-          // Create a User instance from userData map
           User user = User.fromJson(userData);
-
-          // Set the token on user (since token is separate in response)
           user = User(
             id: user.id,
             phoneNumber: user.phoneNumber,
@@ -97,12 +112,7 @@ class AuthService {
 
           SharedPreferences prefs = await SharedPreferences.getInstance();
           await prefs.setString('x-auth-token', token);
-          await prefs.setString(
-            'user-data',
-            user.toJson(),
-          ); // This now includes token
-
-          print(user.toString());
+          await prefs.setString('user-data', user.toJson());
 
           navigator.pushAndRemoveUntil(
             MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -148,6 +158,7 @@ class AuthService {
         // Assuming userRes.body has nested shape { data: { user: {...} } }
         final responseMap = jsonDecode(userRes.body);
         userProvider.setUser(jsonDecode(userRes.body)['data']['user']);
+        print('User token in auth_services.dart: ${userProvider.user.token}');
 
         print('User Data: ${jsonDecode(userRes.body)['data']['user']}');
       }
