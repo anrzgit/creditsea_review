@@ -188,7 +188,7 @@ class _EmailFormScreenState extends State<EmailFormScreen> {
                     ),
                     padding: EdgeInsets.symmetric(vertical: 16),
                   ),
-                  child: Text("Continue", style: TextStyle(fontSize: 17)),
+                  child: Text("Verify", style: TextStyle(fontSize: 17)),
                 ),
               ),
               SizedBox(height: 70),

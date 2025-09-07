@@ -1,4 +1,5 @@
 import 'package:credit_sea/home/email_form_screen.dart';
+import 'package:credit_sea/home/pan_card_form_screen.dart';
 import 'package:credit_sea/home/personal_detail_form_Screen.dart';
 import 'package:credit_sea/home/widgets/stepper_header.dart';
 import 'package:credit_sea/services/auth_services.dart';
@@ -62,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ],
                 ),
-                child: EmailFormScreen(),
+                child: PanCardFormScreen(),
               ),
             ],
           ),
