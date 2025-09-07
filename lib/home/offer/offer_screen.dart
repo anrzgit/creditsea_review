@@ -1,4 +1,5 @@
 import 'package:credit_sea/core/functions/navigate.dart';
+import 'package:credit_sea/home/aprooval/aprooval_screen.dart';
 import 'package:credit_sea/home/loan/apply_loan_screen.dart';
 import 'package:credit_sea/home/provider/counter_provider.dart';
 import 'package:flutter/material.dart';
@@ -13,8 +14,7 @@ class OfferScreen extends StatefulWidget {
 
 class _OfferScreenState extends State<OfferScreen> {
   void submitForm() {
-    // Handle form submission logic here
-    print("Form submitted");
+    navigateToPageWithoutAnimation(context, AproovalScreen());
   }
 
   void _extendOffer() {

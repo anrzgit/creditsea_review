@@ -19,14 +19,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Home"),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.logout),
-            onPressed: () => logout(context),
-          ),
-        ],
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => logout(context),
+        child: Icon(Icons.logout),
       ),
       body: Container(
         // decoration: BoxDecoration(
@@ -39,31 +34,33 @@ class _HomeScreenState extends State<HomeScreen> {
         height: height,
         width: double.infinity,
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              StepperHeader(),
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors
-                      .white, // make sure there's a bg color so shadow shows
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16),
-                    topRight: Radius.circular(16),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.3),
-                      spreadRadius: 0,
-                      blurRadius: 8,
-                      offset: Offset(0, -4), // Upward shadow
+          child: SafeArea(
+            child: Column(
+              children: [
+                StepperHeader(),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors
+                        .white, // make sure there's a bg color so shadow shows
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(16),
+                      topRight: Radius.circular(16),
                     ),
-                  ],
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.3),
+                        spreadRadius: 0,
+                        blurRadius: 8,
+                        offset: Offset(0, -4), // Upward shadow
+                      ),
+                    ],
+                  ),
+                  child: OfferScreen(),
                 ),
-                child: OfferScreen(),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

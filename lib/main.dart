@@ -1,7 +1,7 @@
 import 'package:credit_sea/auth/view/screens/login_screen.dart';
 import 'package:credit_sea/auth/view/screens/signup_screen.dart';
 import 'package:credit_sea/core/theme/theme.dart';
-import 'package:credit_sea/home/home_screen.dart';
+import 'package:credit_sea/home/registeration_home_screen.dart';
 import 'package:credit_sea/auth/providers/user_provider.dart';
 import 'package:credit_sea/home/provider/counter_provider.dart';
 import 'package:credit_sea/auth/services/auth_services.dart';

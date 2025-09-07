@@ -51,7 +51,6 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
       return;
     }
     showDialogBox(context, "Loan application submitted successfully.");
-    Navigator.pop(context);
   }
 
   void _cancelApplication() {
