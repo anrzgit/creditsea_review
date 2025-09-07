@@ -1,3 +1,5 @@
+import 'package:credit_sea/core/widgets/show_dialog.dart';
+import 'package:credit_sea/utils/utils.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -43,6 +45,19 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
     totalPayable = principal + interest + processingFee;
   }
 
+  void _apply() {
+    if (_selectedPurpose == null) {
+      showDialogBox(context, "Please select a purpose for the loan.");
+      return;
+    }
+    showDialogBox(context, "Loan application submitted successfully.");
+    Navigator.pop(context);
+  }
+
+  void _cancelApplication() {
+    Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
@@ -66,7 +81,8 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
                   width: double.infinity,
 
                   decoration: BoxDecoration(
-                    color: Colors.yellow,
+                    color: Colors
+                        .white, // make sure there's a bg color so shadow shows
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(16),
                       topRight: Radius.circular(16),
@@ -88,7 +104,10 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             SizedBox(width: 8),
-                            Icon(Icons.arrow_back),
+                            IconButton(
+                              onPressed: () => Navigator.pop(context),
+                              icon: Icon(Icons.arrow_back),
+                            ),
                             SizedBox(width: 16),
                             Text(
                               "Apply for a Loan",
@@ -108,6 +127,7 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
                         SizedBox(height: 24),
                         _outroInformationSection(),
                         SizedBox(height: 24),
+                        _submitButtonSection(),
                       ],
                     ),
                   ),
@@ -395,6 +415,47 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _submitButtonSection() {
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: _apply,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Color(0xFF086AF8),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: EdgeInsets.symmetric(vertical: 16),
+              ),
+              child: Text("Apply", style: TextStyle(fontSize: 17)),
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              onPressed: _cancelApplication,
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(color: Color(0xFF086AF8), width: 2),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: EdgeInsets.symmetric(vertical: 16),
+              ),
+              child: Text("Cancel", style: TextStyle(fontSize: 17)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
