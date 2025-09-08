@@ -11,10 +11,18 @@ class PersonalDetailScreen extends StatefulWidget {
 }
 
 class _PersonalDetailScreenState extends State<PersonalDetailScreen> {
+  void logout(BuildContext context) {
+    AuthService().signOut(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => logout(context),
+        child: Icon(Icons.logout),
+      ),
       body: Container(
         // decoration: BoxDecoration(
         //   gradient: LinearGradient(

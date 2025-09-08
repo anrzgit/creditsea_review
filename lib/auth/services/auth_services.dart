@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:credit_sea/auth/view/screens/login_screen.dart';
 import 'package:credit_sea/auth/view/screens/signup_screen.dart';
+import 'package:credit_sea/core/functions/navigate.dart';
 import 'package:credit_sea/home/personal_deatil_screen.dart';
 import 'package:credit_sea/models/user_model.dart';
 import 'package:credit_sea/auth/providers/user_provider.dart';
@@ -20,7 +22,12 @@ class AuthService {
     required String password,
     String? name,
   }) async {
+    var userProvider = Provider.of<UserProvider>(context, listen: false);
+    final navigator = Navigator.of(context);
+
     try {
+      userProvider.setLoading(true);
+
       User user = User(
         id: '',
         phoneNumber: phoneNumber,
@@ -41,14 +48,23 @@ class AuthService {
       httpErrorHandle(
         response: res,
         context: context,
-        onSuccess: () {
+        onSuccess: () async {
+          userProvider.setLoading(false);
+          print('this is res');
+          print('Response body: ${res.body}');
           showSnackBar(
             context,
             'Account created! Login with the same credentials!',
           );
+          await navigator.pushAndRemoveUntil(
+            MaterialPageRoute(builder: (context) => const LoginScreen()),
+            (route) => false,
+          );
+          print('User registered successfully');
         },
       );
     } catch (e) {
+      userProvider.setLoading(false);
       print(e);
       showSnackBar(context, e.toString());
     }
@@ -59,8 +75,9 @@ class AuthService {
     required String phoneNumber,
     required String password,
   }) async {
+    var userProvider = Provider.of<UserProvider>(context, listen: false);
     try {
-      var userProvider = Provider.of<UserProvider>(context, listen: false);
+      userProvider.setLoading(true);
       final navigator = Navigator.of(context);
 
       http.Response res;
@@ -73,14 +90,17 @@ class AuthService {
           },
         );
       } on SocketException {
+        userProvider.setLoading(false);
         showSnackBar(context, "No Internet connection or server is offline");
         return;
       } catch (e) {
+        userProvider.setLoading(false);
         showSnackBar(context, "Failed to connect to server: $e");
         return;
       }
 
       if (res.statusCode != 200) {
+        userProvider.setLoading(false);
         showSnackBar(
           context,
           "Login failed. Please check credentials or try again.",
@@ -122,7 +142,9 @@ class AuthService {
           );
         },
       );
+      userProvider.setLoading(false);
     } catch (e) {
+      userProvider.setLoading(false);
       showSnackBar(context, e.toString());
     }
   }
@@ -131,6 +153,8 @@ class AuthService {
   void getUserData(BuildContext context) async {
     try {
       var userProvider = Provider.of<UserProvider>(context, listen: false);
+      userProvider.setLoading(true);
+
       SharedPreferences prefs = await SharedPreferences.getInstance();
       String? token = prefs.getString('x-auth-token');
 
@@ -164,7 +188,10 @@ class AuthService {
 
         print('User Data: ${jsonDecode(userRes.body)['data']['user']}');
       }
+      userProvider.setLoading(false);
     } catch (e) {
+      var userProvider = Provider.of<UserProvider>(context, listen: false);
+      userProvider.setLoading(false);
       showSnackBar(context, e.toString());
     }
   }

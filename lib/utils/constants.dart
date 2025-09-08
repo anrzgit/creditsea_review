@@ -1,3 +1,3 @@
 class Constants {
-  static String uri = 'http://10.0.2.2:5500/api/v1';
+  static String uri = 'https://subtracker-l1js.onrender.com/api/v1';
 }
